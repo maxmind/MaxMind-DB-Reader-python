@@ -1445,7 +1445,8 @@ static int maxminddb_exec(PyObject *module) {
     }
 
     // metadata() returns the pure Python Metadata, so both readers return
-    // the same type.
+    // the same type. This looks up the class one time, at import. A later
+    // patch or reload of maxminddb.reader.Metadata has no effect here.
     PyObject *reader_mod = PyImport_ImportModule("maxminddb.reader");
     if (reader_mod == NULL) {
         return -1;
