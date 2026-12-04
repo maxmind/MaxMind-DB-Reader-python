@@ -1440,8 +1440,7 @@ static int maxminddb_exec(PyObject *module) {
     if (state->Reader_Type == NULL) {
         return -1;
     }
-    if (PyModule_AddObject(module, "Reader", Py_NewRef(state->Reader_Type)) <
-        0) {
+    if (PyModule_AddObjectRef(module, "Reader", state->Reader_Type) < 0) {
         return -1;
     }
 
@@ -1456,8 +1455,7 @@ static int maxminddb_exec(PyObject *module) {
     if (state->Metadata_Type == NULL) {
         return -1;
     }
-    if (PyModule_AddObject(
-            module, "Metadata", Py_NewRef(state->Metadata_Type)) < 0) {
+    if (PyModule_AddObjectRef(module, "Metadata", state->Metadata_Type) < 0) {
         return -1;
     }
 
@@ -1493,9 +1491,8 @@ static int maxminddb_exec(PyObject *module) {
     }
 
     // Add error class to module for backwards compatibility
-    if (PyModule_AddObject(module,
-                           "InvalidDatabaseError",
-                           Py_NewRef(state->MaxMindDB_error)) < 0) {
+    if (PyModule_AddObjectRef(
+            module, "InvalidDatabaseError", state->MaxMindDB_error) < 0) {
         return -1;
     }
 
