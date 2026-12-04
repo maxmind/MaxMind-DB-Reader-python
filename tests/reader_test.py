@@ -1329,6 +1329,15 @@ class BaseTestReader(unittest.TestCase):
         with self.assertRaises(TypeError):
             hash(metadata)
 
+    def test_metadata_change_does_not_change_reader(self) -> None:
+        with open_database(_DECODER_DB, self.mode) as reader:
+            # asdict makes a deep copy.
+            expected = dataclasses.asdict(reader.metadata())
+            metadata = reader.metadata()
+            metadata.description["xx"] = "changed"
+            metadata.languages.append("xx")
+            self.assertEqual(dataclasses.asdict(reader.metadata()), expected)
+
     def test_closed_metadata(self) -> None:
         reader = open_database(
             "tests/data/test-data/MaxMind-DB-test-decoder.mmdb",

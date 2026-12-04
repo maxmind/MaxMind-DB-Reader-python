@@ -11,7 +11,7 @@ import contextlib
 import ipaddress
 import operator
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from ipaddress import IPv4Address, IPv4Network, IPv6Address, IPv6Network
 from typing import TYPE_CHECKING, Any
 
@@ -204,7 +204,13 @@ class Reader:
 
     def metadata(self) -> Metadata:
         """Return the metadata associated with the MaxMind DB file."""
-        return self._metadata
+        # Return a copy, so a change to it does not change later results. The
+        # C reader also returns a new object on each call.
+        return replace(
+            self._metadata,
+            description=dict(self._metadata.description),
+            languages=list(self._metadata.languages),
+        )
 
     def get(self, ip_address: str | IPv6Address | IPv4Address) -> Record | None:
         """Return the record for the ip_address in the MaxMind DB.

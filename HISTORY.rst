@@ -20,6 +20,9 @@ History
   For a valid database, metadata from the two readers now compares equal with
   ``==``, and it works with ``repr()`` and ``dataclasses.asdict()``.
   Assignment to an attribute raises ``dataclasses.FrozenInstanceError``.
+* The pure Python reader's ``Reader.metadata()`` now returns a new object
+  on each call, as the C reader does. A change to the returned object no
+  longer changes later results.
 
 3.3.0 (2026-11-17)
 ++++++++++++++++++
