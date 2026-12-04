@@ -1779,7 +1779,8 @@ class TestExtensionObjects(unittest.TestCase):
     )
     def test_freed_objects_release_their_type(self) -> None:
         with maxminddb.extension.Reader(_DECODER_DB) as reader:
-            classes = [type(reader), type(reader.metadata()), type(iter(reader))]
+            # Metadata is a pure Python class, so check only the C types.
+            classes = [type(reader), type(iter(reader))]
         before = [sys.getrefcount(c) for c in classes]
         for _ in range(10):
             with maxminddb.extension.Reader(_DECODER_DB) as reader:
