@@ -8,18 +8,9 @@ History
 
 * **BREAKING**: The C extension's ``Reader.metadata()`` now returns the pure
   Python ``maxminddb.reader.Metadata`` frozen dataclass, as the pure Python
-  reader does. ``maxminddb.extension.Metadata`` is now the same class. This
-  breaks code that uses the C extension's ``Metadata`` in these ways:
-
-  * ``hash()`` raises ``TypeError``.
-  * The constructor takes only keyword arguments. It raises ``TypeError`` for
-    a positional, missing or unknown argument.
-  * A second call to ``__init__`` changes the fields. Previously, it changed
-    nothing.
-
-  For a valid database, metadata from the two readers now compares equal with
-  ``==``, and it works with ``repr()`` and ``dataclasses.asdict()``.
-  Assignment to an attribute raises ``dataclasses.FrozenInstanceError``.
+  reader does. ``maxminddb.extension.Metadata`` is now the same class. Its
+  constructor takes only keyword arguments, and its instances are not
+  hashable.
 * The pure Python reader's ``Reader.metadata()`` now returns a new object
   on each call, as the C reader does. A change to the returned object no
   longer changes later results.
