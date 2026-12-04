@@ -1567,6 +1567,33 @@ class TestModule(unittest.TestCase):
             (str, bool, float, int),
         )
 
+    def test_metadata_constructor_rules(self) -> None:
+        fields: dict[str, Any] = {
+            "binary_format_major_version": 2,
+            "binary_format_minor_version": 0,
+            "build_epoch": 1,
+            "database_type": "Test",
+            "description": {"en": "Test"},
+            "ip_version": 6,
+            "languages": ["en"],
+            "node_count": 1,
+            "record_size": 24,
+        }
+        missing = dict(fields)
+        del missing["record_size"]
+        cases: dict[str, tuple[tuple[object, ...], dict[str, Any]]] = {
+            "positional": (tuple(fields.values()), {}),
+            "missing": ((), missing),
+            "unknown": ((), {**fields, "unknown": 1}),
+        }
+        for name, (args, kwargs) in cases.items():
+            with self.subTest(name), self.assertRaises(TypeError):
+                maxminddb.reader.Metadata(*args, **kwargs)
+
+        metadata = maxminddb.reader.Metadata(**fields)
+        with self.assertRaises(dataclasses.FrozenInstanceError):
+            metadata.record_size = 28  # type: ignore[misc]
+
 
 @unittest.skipIf(
     not has_maxminddb_extension() and not os.environ.get("MM_FORCE_EXT_TESTS"),
