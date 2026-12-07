@@ -3,6 +3,18 @@
 History
 -------
 
+4.0.0
+++++++++++++++++++
+
+* **BREAKING**: The C extension's ``Reader.metadata()`` now returns the pure
+  Python ``maxminddb.reader.Metadata`` frozen dataclass, as the pure Python
+  reader does. ``maxminddb.extension.Metadata`` is now the same class. Its
+  constructor takes only keyword arguments, and its instances are not
+  hashable.
+* The pure Python reader's ``Reader.metadata()`` now returns a new object
+  on each call, as the C reader does. A change to the returned object no
+  longer changes later results.
+
 3.3.0 (2026-11-17)
 ++++++++++++++++++
 
